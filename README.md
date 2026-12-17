@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Name | — |
-| Klasse | — |
+| Name | Auer Alexander |
+| Klasse | 2aAPC |
 | Datum | 17.12.2026 |
 | Entwürfe | DarkMode.png und WhiteMode.png |
 
