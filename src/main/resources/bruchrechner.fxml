@@ -151,7 +151,7 @@
                             </center>
                         </BorderPane>
 
-                        <Button fx:id="eingabenLoeschen" text="Eingaben löschen" maxWidth="Infinity"
+                        <Button fx:id="eingabenLoeschen" onAction="#eingabenLoeschen" text="Eingaben löschen" maxWidth="Infinity"
                                 style="-fx-background-color: #6aafff; -fx-text-fill: #101820; -fx-background-radius: 0;"
                                 GridPane.columnIndex="0" GridPane.rowIndex="1"/>
                         <HBox spacing="16" alignment="CENTER"

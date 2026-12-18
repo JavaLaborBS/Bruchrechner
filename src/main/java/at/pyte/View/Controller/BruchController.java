@@ -167,4 +167,14 @@ public class BruchController {
         ergebnisNenner.setText(Long.toString(result.nenner()));
 
     }
+
+    @FXML
+    private void eingabenLoeschen() {
+        zaehler1.clear();
+        nenner1.clear();
+        zaehler2.clear();
+        nenner2.clear();
+    }
+
+    
 }
