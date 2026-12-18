@@ -58,13 +58,13 @@
                                         <TextField fx:id="zaehler1" alignment="CENTER"
                                                    minWidth="100" prefWidth="100" maxWidth="100" minHeight="85" prefHeight="85" maxHeight="85"
                                                    accessibleText="Zähler des ersten Bruchs"
-                                                   style="-fx-background-color: #6aafff; -fx-text-fill: #101820; -fx-font-size: 48px; -fx-background-radius: 0;"/>
+                                                   style="-fx-background-color: #6aafff; -fx-text-fill: #101820; -fx-font-size: 24px; -fx-background-radius: 0;"/>
                                         <Region prefWidth="100" maxWidth="100" minHeight="7" prefHeight="7"
                                                 style="-fx-background-color: #8db4ff;"/>
                                         <TextField fx:id="nenner1" alignment="CENTER"
                                                    minWidth="100" prefWidth="100" maxWidth="100" minHeight="85" prefHeight="85" maxHeight="85"
                                                    accessibleText="Nenner des ersten Bruchs"
-                                                   style="-fx-background-color: #6aafff; -fx-text-fill: #101820; -fx-font-size: 48px; -fx-background-radius: 0;"/>
+                                                   style="-fx-background-color: #6aafff; -fx-text-fill: #101820; -fx-font-size: 24px; -fx-background-radius: 0;"/>
                                     </children>
                                 </VBox>
                                 <ComboBox fx:id="rechenart" value="+" prefWidth="100" prefHeight="85"
@@ -84,13 +84,13 @@
                                         <TextField fx:id="zaehler2" alignment="CENTER"
                                                    minWidth="100" prefWidth="100" maxWidth="100" minHeight="85" prefHeight="85" maxHeight="85"
                                                    accessibleText="Zähler des zweiten Bruchs"
-                                                   style="-fx-background-color: #6aafff; -fx-text-fill: #101820; -fx-font-size: 48px; -fx-background-radius: 0;"/>
+                                                   style="-fx-background-color: #6aafff; -fx-text-fill: #101820; -fx-font-size: 24px; -fx-background-radius: 0;"/>
                                         <Region prefWidth="100" maxWidth="100" minHeight="7" prefHeight="7"
                                                 style="-fx-background-color: #8db4ff;"/>
                                         <TextField fx:id="nenner2" alignment="CENTER"
                                                    minWidth="100" prefWidth="100" maxWidth="100" minHeight="85" prefHeight="85" maxHeight="85"
                                                    accessibleText="Nenner des zweiten Bruchs"
-                                                   style="-fx-background-color: #6aafff; -fx-text-fill: #101820; -fx-font-size: 48px; -fx-background-radius: 0;"/>
+                                                   style="-fx-background-color: #6aafff; -fx-text-fill: #101820; -fx-font-size: 24px; -fx-background-radius: 0;"/>
                                     </children>
                                 </VBox>
                             </children>
@@ -126,7 +126,7 @@
                                         <Label fx:id="ergebnisZaehler" alignment="CENTER" minWidth="0" maxWidth="Infinity"
                                                minHeight="85" prefHeight="85" maxHeight="85"
                                                style="-fx-text-fill: #c9cdd2; -fx-font-size: 56px;"/>
-                                        <Region fx:id="ergebnisBruchstrich" visible="false" prefWidth="100" maxWidth="100" minHeight="7" prefHeight="7"
+                                        <Region fx:id="ergebnisBruchstrich" visible="${ergebnisZaehler.text != ''}" prefWidth="100" maxWidth="100" minHeight="7" prefHeight="7"
                                                 style="-fx-background-color: #8db4ff;"/>
                                         <Label fx:id="ergebnisNenner" alignment="CENTER" minWidth="0" maxWidth="Infinity"
                                                minHeight="85" prefHeight="85" maxHeight="85"

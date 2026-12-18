@@ -9,19 +9,28 @@ import javafx.scene.control.TabPane;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
-
 public class BruchController {
 
-    @FXML private TextField zaehler1;
-    @FXML private TextField nenner1;
-    @FXML private TextField zaehler2;
-    @FXML private TextField nenner2;
-    @FXML private ComboBox<String> rechenart;
-    @FXML private ComboBox<String> ergebnisformat;
-    @FXML private Label ergebnisZaehler;
-    @FXML private Label ergebnisNenner;
-    @FXML private TableView<?> verlaufTabelle;
-    @FXML private TabPane tabs;
+    @FXML
+    private TextField zaehler1;
+    @FXML
+    private TextField nenner1;
+    @FXML
+    private TextField zaehler2;
+    @FXML
+    private TextField nenner2;
+    @FXML
+    private ComboBox<String> rechenart;
+    @FXML
+    private ComboBox<String> ergebnisformat;
+    @FXML
+    private Label ergebnisZaehler;
+    @FXML
+    private Label ergebnisNenner;
+    @FXML
+    private TableView<?> verlaufTabelle;
+    @FXML
+    private TabPane tabs;
 
     // Wird beim Menü neu ausgewählt wollen wir alles zurücksetzen
     @FXML
@@ -35,7 +44,6 @@ public class BruchController {
         ergebnisZaehler.setText("");
         ergebnisNenner.setText("");
         verlaufTabelle.getItems().clear();
-        // Der Beispieleintrag im FXML ist kein echter Verlaufseintrag.
         verlaufTabelle.setPlaceholder(new Label("Noch keine Rechnungen"));
         tabs.getSelectionModel().selectFirst();
         zaehler1.requestFocus();
