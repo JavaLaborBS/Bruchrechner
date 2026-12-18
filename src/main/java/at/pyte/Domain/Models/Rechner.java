@@ -6,7 +6,7 @@ import java.util.function.BinaryOperator;
 public class Rechner {
     private final Map<String, BinaryOperator<Bruch>> operationen = Map.of(
             "+", Bruch::plus,
-            "-", Bruch::minus,
+            "−", Bruch::minus,
             "×", Bruch::mal,
             "÷", Bruch::durch);
 

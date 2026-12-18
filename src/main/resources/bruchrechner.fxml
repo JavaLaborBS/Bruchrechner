@@ -82,9 +82,9 @@
                                                    style="-fx-background-color: #6aafff; -fx-text-fill: #101820; -fx-font-size: 24px; -fx-background-radius: 0;"/>
                                     </children>
                                 </VBox>
-                                <ComboBox fx:id="rechenart" value="+" prefWidth="100" prefHeight="85"
+                                <ComboBox fx:id="rechenart" value="+" minWidth="120" prefWidth="120" prefHeight="85"
                                           accessibleText="Rechenart"
-                                          style="-fx-base: #6aafff; -fx-control-inner-background: #6aafff; -fx-text-base-color: #101820; -fx-font-size: 36px; -fx-background-radius: 0;">
+                                          style="-fx-base: #6aafff; -fx-control-inner-background: #6aafff; -fx-text-base-color: #101820; -fx-font-size: 24px; -fx-background-radius: 0;">
                                     <items>
                                         <FXCollections fx:factory="observableArrayList">
                                             <String fx:value="+"/>
