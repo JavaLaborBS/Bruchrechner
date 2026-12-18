@@ -39,7 +39,7 @@ public record Bruch(long zaehler, long nenner) {
         return new Bruch(this.zaehler * other.zaehler, this.nenner * other.nenner);
     }
 
-        public Bruch durch(Bruch other) {
+    public Bruch durch(Bruch other) {
         return new Bruch(this.zaehler * other.nenner, this.nenner * other.zaehler);
     }
 }
