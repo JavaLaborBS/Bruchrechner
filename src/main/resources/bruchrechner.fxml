@@ -96,7 +96,7 @@
                             </children>
                         </HBox>
 
-                        <Button fx:id="berechnen" text="=" prefWidth="100" prefHeight="85"
+                        <Button fx:id="berechnen" onAction="#berechnen" text="=" prefWidth="100" prefHeight="85"
                                 accessibleText="Rechnung ausführen"
                                 style="-fx-background-color: #6aafff; -fx-text-fill: #101820; -fx-font-size: 48px; -fx-background-radius: 0;"
                                 GridPane.columnIndex="1" GridPane.rowIndex="0"/>
