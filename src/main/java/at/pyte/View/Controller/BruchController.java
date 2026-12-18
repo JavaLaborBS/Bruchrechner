@@ -3,6 +3,7 @@ package at.pyte.View.Controller;
 import at.pyte.Domain.Models.Bruch;
 import at.pyte.Domain.Models.Rechner;
 import javafx.application.Platform;
+import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -33,6 +34,8 @@ public class BruchController {
     @FXML
     private Label ergebnisNenner;
     @FXML
+    private Label statusText;
+    @FXML
     private TableView<?> verlaufTabelle;
     @FXML
     private TabPane tabs;
@@ -45,13 +48,67 @@ public class BruchController {
     @FXML
     private void initialize() {
 
+        var nenner1Null = javafx.beans.binding.Bindings.createBooleanBinding(
+                () -> nenner1.getText().trim().matches("[+-]?0+"),
+                nenner1.textProperty());
+
+        var nenner2Null = javafx.beans.binding.Bindings.createBooleanBinding(
+                () -> nenner2.getText().trim().matches("[+-]?0+"),
+                nenner2.textProperty());
+
         // disable berechnen button when not both zeahlers and nenners are set
         berechnen.disableProperty().bind(
                 zaehler1.textProperty().isEmpty()
                         .or(nenner1.textProperty().isEmpty())
                         .or(zaehler2.textProperty().isEmpty())
                         .or(nenner2.textProperty().isEmpty())
-                        .or(rechenart.valueProperty().isNull()));
+                        .or(rechenart.valueProperty().isNull())
+                        .or(nenner1Null)
+                        .or(nenner2Null));
+
+        // Eine PseudoClass beschreibt einen Zustand eines GUI-Elements.
+        // JavaFX kennt z. B. bereits ":hover" (Maus darüber) und ":disabled".
+        // Hier verwenden wir einen eigenen Zustand namens ":fehler".
+        // Das ist KEINE neue Java-Klasse und setzt selbst noch keine Farbe.
+        // Die Darstellung steht in bruchrechner.css:
+        // .text-field:fehler { -fx-border-color: red; }
+        // Diese CSS-Regel gilt nur für TextFields, deren Zustand "fehler" aktiv ist.
+        //
+        // getPseudoClass liefert das Zustandsobjekt für den Namen "fehler".
+        // Wir können dasselbe Objekt für beide Felder verwenden:
+        // Ob der Zustand aktiv ist, speichert jedes Feld für sich.
+        var fehler = PseudoClass.getPseudoClass("fehler");
+
+        // nenner1Null ist ein BooleanBinding: true bedeutet "Nenner ist 0".
+        // Es wird abhängig vom Text des ersten Nennerfelds neu berechnet.
+        // addListener registriert eine Reaktion auf Änderungen dieses Wahrheitswerts.
+        // Die Parameter der Lambda-Funktion bedeuten:
+        // observable = das beobachtete Binding (hier nicht weiter benötigt)
+        // vorher = der alte Wahrheitswert (hier nicht weiter benötigt)
+        // jetzt = der neue Wahrheitswert (true oder false)
+        //
+        // pseudoClassStateChanged(fehler, true) aktiviert ":fehler" am Feld.
+        // Mit false wird der Zustand wieder entfernt.
+        // JavaFX wendet daraufhin die passende CSS-Darstellung an:
+        // Nenner wird 0 -> roter Rahmen; Nenner wird z. B. 2 -> Rahmen weg.
+        nenner1Null.addListener((observable, vorher, jetzt) -> nenner1.pseudoClassStateChanged(fehler, jetzt));
+
+        // Dasselbe für das zweite Nennerfeld, unabhängig vom ersten Feld.
+        nenner2Null.addListener((observable, vorher, jetzt) -> nenner2.pseudoClassStateChanged(fehler, jetzt));
+
+        // Listener reagieren auf zukünftige Änderungen, führen den Code aber
+        // beim Registrieren nicht automatisch aus. Deshalb setzen wir zusätzlich
+        // einmal den aktuellen Zustand beider Felder beim Laden der Oberfläche.
+        // get() liefert den derzeitigen Wahrheitswert des jeweiligen Bindings.
+        nenner1.pseudoClassStateChanged(fehler, nenner1Null.get());
+        nenner2.pseudoClassStateChanged(fehler, nenner2Null.get());
+
+        // Setze Statustext wenn ein Nenner 0 ist
+        statusText.textProperty().bind(
+                javafx.beans.binding.Bindings
+                        .when(nenner1Null.or(nenner2Null))
+                        .then("0 im Nenner nicht möglich")
+                        .otherwise("Bereit"));
     }
 
     // Wird beim Menü neu ausgewählt wollen wir alles zurücksetzen
@@ -94,9 +151,15 @@ public class BruchController {
             return;
 
         Bruch result;
+        Bruch bruch1;
+        Bruch bruch2;
 
-        Bruch bruch1 = new Bruch(Long.parseLong(zaehler1.getText()), Long.parseLong(nenner1.getText()));
-        Bruch bruch2 = new Bruch(Long.parseLong(zaehler2.getText()), Long.parseLong(nenner2.getText()));
+        try {
+            bruch1 = new Bruch(Long.parseLong(zaehler1.getText()), Long.parseLong(nenner1.getText()));
+            bruch2 = new Bruch(Long.parseLong(zaehler2.getText()), Long.parseLong(nenner2.getText()));
+        } catch (IllegalArgumentException e) {
+            return;
+        }
 
         result = rechner.berechnen(bruch1, bruch2, selected);
 

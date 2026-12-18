@@ -9,6 +9,7 @@
 <BorderPane xmlns="http://javafx.com/javafx/17"
          xmlns:fx="http://javafx.com/fxml/1"
          fx:controller="at.pyte.View.Controller.BruchController"
+         stylesheets="@bruchrechner.css"
          prefWidth="1200" prefHeight="480"
          style="-fx-base: #181d25; -fx-background: #181d25; -fx-accent: #6aafff; -fx-font-size: 18px;">
     <top>
@@ -35,6 +36,20 @@
     <tabs>
         <Tab text="Bruchrechner">
             <content>
+                <BorderPane>
+                    <top>
+                        <HBox alignment="CENTER_RIGHT">
+                            <padding>
+                                <Insets top="10" right="24" bottom="0" left="32"/>
+                            </padding>
+                            <children>
+                                <Label fx:id="statusText" text="Bereit"
+                                       accessibleText="Status"
+                                       style="-fx-text-fill: #c9cdd2; -fx-font-size: 14px;"/>
+                            </children>
+                        </HBox>
+                    </top>
+                    <center>
                 <GridPane hgap="32" vgap="24"
                           style="-fx-background-color: #181d25;">
                     <padding>
@@ -152,6 +167,8 @@
                         </HBox>
                     </children>
                 </GridPane>
+                    </center>
+                </BorderPane>
             </content>
         </Tab>
         <Tab text="Verlauf">

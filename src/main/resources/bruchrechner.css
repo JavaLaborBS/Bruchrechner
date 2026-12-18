@@ -1,0 +1,8 @@
+.text-field {
+    -fx-border-color: transparent;
+    -fx-border-width: 2px;
+}
+
+.text-field:fehler {
+    -fx-border-color: red;
+}
