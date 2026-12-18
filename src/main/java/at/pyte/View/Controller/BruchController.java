@@ -46,6 +46,12 @@ public class BruchController {
     private Button berechnen;
 
     @FXML
+    private Button inBruch1Uebernehmen;
+
+    @FXML
+    private Button inBruch2Uebernehmen;
+
+    @FXML
     private void initialize() {
 
         var nenner1Null = javafx.beans.binding.Bindings.createBooleanBinding(
@@ -65,6 +71,14 @@ public class BruchController {
                         .or(rechenart.valueProperty().isNull())
                         .or(nenner1Null)
                         .or(nenner2Null));
+
+        // bruch 1/2 übernehmen nur klickbar machen, wenn wir ein ergebnis haben
+        inBruch1Uebernehmen.disableProperty().bind(
+                ergebnisZaehler.textProperty().isEmpty()
+                        .and(ergebnisNenner.textProperty().isEmpty()));
+        inBruch2Uebernehmen.disableProperty().bind(
+                ergebnisZaehler.textProperty().isEmpty()
+                        .and(ergebnisNenner.textProperty().isEmpty()));
 
         // Eine PseudoClass beschreibt einen Zustand eines GUI-Elements.
         // JavaFX kennt z. B. bereits ":hover" (Maus darüber) und ":disabled".
@@ -176,5 +190,25 @@ public class BruchController {
         nenner2.clear();
     }
 
-    
+    @FXML
+    private void bruch1uebernehmen() {
+        if (ergebnisNenner == null)
+            return;
+        if (ergebnisZaehler == null)
+            return;
+
+        zaehler1.setText(ergebnisZaehler.getText());
+        nenner1.setText(ergebnisNenner.getText());
+    }
+
+    @FXML
+    private void bruch2uebernehmen() {
+        if (ergebnisNenner == null)
+            return;
+        if (ergebnisZaehler == null)
+            return;
+
+        zaehler2.setText(ergebnisZaehler.getText());
+        nenner2.setText(ergebnisNenner.getText());
+    }
 }

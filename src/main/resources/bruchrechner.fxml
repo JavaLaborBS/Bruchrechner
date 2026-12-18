@@ -157,10 +157,10 @@
                         <HBox spacing="16" alignment="CENTER"
                               GridPane.columnIndex="2" GridPane.rowIndex="1">
                             <children>
-                                <Button fx:id="inBruch1Uebernehmen" text="In 1. Bruch übernehmen"
+                                <Button fx:id="inBruch1Uebernehmen" onAction="#bruch1uebernehmen" text="In 1. Bruch übernehmen"
                                         maxWidth="Infinity" HBox.hgrow="ALWAYS"
                                         style="-fx-background-color: #6aafff; -fx-text-fill: #101820; -fx-font-size: 14px; -fx-background-radius: 0;"/>
-                                <Button fx:id="inBruch2Uebernehmen" text="In 2. Bruch übernehmen"
+                                <Button fx:id="inBruch2Uebernehmen" onAction="#bruch2uebernehmen" text="In 2. Bruch übernehmen"
                                         maxWidth="Infinity" HBox.hgrow="ALWAYS"
                                         style="-fx-background-color: #6aafff; -fx-text-fill: #101820; -fx-font-size: 14px; -fx-background-radius: 0;"/>
                             </children>
